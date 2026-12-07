@@ -17,6 +17,7 @@ markdown_extensions:
 
 extra_css:
   - assets/css/spotlight.css
+  - assets/css/ansi.css
 
 extra_javascript:
   - assets/js/reduced-motion.js
@@ -29,21 +30,12 @@ theme:
     - navigation.top
     - navigation.footer
 
+  # Dark-only: the Grayskull/BBS-ANSI theme is a black-canvas look, so there
+  # is no light scheme to toggle to. Colours live in assets/css/ansi.css.
   palette:
-    - scheme: default
-      primary: cyan
-      accent: deep purple
-      toggle:
-        icon: material/weather-night
-        name: Switch to dark mode
-
-    # Palette toggle for dark mode
     - scheme: slate
-      primary: cyan
-      accent: deep purple
-      toggle:
-        icon: material/weather-sunny
-        name: Switch to light mode
+      primary: deep purple
+      accent: cyan
 
   icon:
     repo: fontawesome/brands/github

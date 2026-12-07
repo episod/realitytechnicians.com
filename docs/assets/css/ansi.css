@@ -1,0 +1,233 @@
+/* ============================================================================
+   Grayskull / BBS-ANSI theme
+   ----------------------------------------------------------------------------
+   Inspired by tt-toplike's Grayskull mode (src/ui/colors.rs): "a thousand
+   shades of grey" on a black canvas, a cyan tint for cool hues, a faint
+   purple for violets, and hot pink as the one saturated "hot" color. Layered
+   with BBS-era ANSI art: monospace headings, phosphor glow, scanlines.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   1. Palette — override Material's slate (dark) scheme
+   ------------------------------------------------------------------------ */
+[data-md-color-scheme="slate"] {
+  /* Surfaces: moody, purple-tinted darks */
+  --md-default-bg-color: #0d0a13;
+  --md-default-bg-color--light: #141019;
+  --md-default-bg-color--lighter: #1a1522;
+  --md-default-bg-color--lightest: #241e30;
+
+  /* Text: the grey ramp */
+  --md-default-fg-color: #d9d5e3;
+  --md-default-fg-color--light: #b3aec2;
+  --md-default-fg-color--lighter: #8b8599;
+  --md-default-fg-color--lightest: #3a3348;
+
+  /* Primary: purple. Kept mid-tone because Material also uses it as button
+     and drawer-title *text*; the header/tabs get their own dark background. */
+  --md-primary-fg-color: #9d7fd6;
+  --md-primary-fg-color--light: #b79ce4;
+  --md-primary-fg-color--dark: #7a5cb5;
+  --md-primary-bg-color: #ece9f4;
+  --md-primary-bg-color--light: #ffffff;
+
+  /* Accent: cyan */
+  --md-accent-fg-color: #3ec9de;
+  --md-accent-fg-color--transparent: rgba(62, 201, 222, 0.12);
+  --md-accent-bg-color: #0d0a13;
+  --md-accent-bg-color--light: #ffffff;
+
+  /* Typeset */
+  --md-typeset-color: #d9d5e3;
+  --md-typeset-a-color: #3ec9de;
+  --md-typeset-mark-color: rgba(157, 127, 214, 0.35);
+  --md-typeset-kbd-color: #1a1522;
+  --md-typeset-kbd-border-color: #3a3348;
+  --md-typeset-table-color: rgba(157, 127, 214, 0.12);
+
+  /* Code: a terminal window */
+  --md-code-bg-color: #0a0810;
+  --md-code-fg-color: #c9c4d6;
+  --md-code-hl-color: rgba(62, 201, 222, 0.08);
+  --md-code-hl-comment-color: #6f6a82;
+  --md-code-hl-constant-color: #ff5cad;
+  --md-code-hl-function-color: #3ec9de;
+  --md-code-hl-generic-color: #b3aec2;
+  --md-code-hl-keyword-color: #9d7fd6;
+  --md-code-hl-name-color: #d9d5e3;
+  --md-code-hl-number-color: #ff5cad;
+  --md-code-hl-operator-color: #8b8599;
+  --md-code-hl-punctuation-color: #8b8599;
+  --md-code-hl-special-color: #50dcc8;
+  --md-code-hl-string-color: #3ec9de;
+  --md-code-hl-variable-color: #b79ce4;
+
+  /* Footer */
+  --md-footer-bg-color: #0a0810;
+  --md-footer-bg-color--dark: #070609;
+  --md-footer-fg-color: #b3aec2;
+  --md-footer-fg-color--light: #d9d5e3;
+  --md-footer-fg-color--lighter: #8b8599;
+
+  /* Shadows lean purple instead of neutral black */
+  --md-shadow-z1: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.5),
+    0 0.0625rem 0.125rem rgba(0, 0, 0, 0.4);
+  --md-shadow-z2: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.6),
+    0 0.25rem 1rem rgba(20, 10, 35, 0.5);
+}
+
+/* ---------------------------------------------------------------------------
+   2. Typography — monospace headings, phosphor glow
+   ------------------------------------------------------------------------ */
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", "Fira Code",
+    "SF Mono", Menlo, Consolas, "DejaVu Sans Mono", monospace;
+  letter-spacing: 0.01em;
+}
+
+.md-typeset h1 {
+  color: #3ec9de;
+  text-shadow: 0 0 14px rgba(62, 201, 222, 0.35);
+}
+
+.md-typeset h2 {
+  color: #9d7fd6;
+  text-shadow: 0 0 12px rgba(157, 127, 214, 0.28);
+}
+
+.md-typeset h3,
+.md-typeset h4 {
+  color: #d9d5e3;
+}
+
+/* ---------------------------------------------------------------------------
+   3. Links — cyan, hot pink on hover (Grayskull's one "hot" color)
+   ------------------------------------------------------------------------ */
+.md-typeset a {
+  text-decoration-color: rgba(62, 201, 222, 0.4);
+  transition: color 0.15s, text-decoration-color 0.15s;
+}
+
+.md-typeset a:hover {
+  color: #ff5cad;
+  text-decoration-color: rgba(255, 92, 173, 0.6);
+}
+
+/* ---------------------------------------------------------------------------
+   4. Header & tabs — dark, scanlined, purple hairline
+   ------------------------------------------------------------------------ */
+.md-header {
+  background-color: #120e1a;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.014) 0px,
+    rgba(255, 255, 255, 0.014) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  border-bottom: 1px solid rgba(157, 127, 214, 0.22);
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
+}
+
+.md-header .md-brand,
+.md-header .md-header__title {
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono",
+    Menlo, Consolas, monospace;
+  color: #ece9f4;
+}
+
+.md-tabs {
+  background-color: #120e1a;
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.014) 0px,
+    rgba(255, 255, 255, 0.014) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  border-bottom: 1px solid rgba(157, 127, 214, 0.15);
+}
+
+.md-tabs__link {
+  color: #b3aec2;
+  font-family: ui-monospace, "Cascadia Code", "JetBrains Mono", "SF Mono",
+    Menlo, Consolas, monospace;
+  transition: color 0.15s;
+}
+
+.md-tabs__link:hover {
+  color: #d9d5e3;
+  opacity: 1;
+}
+
+.md-tabs__link--active {
+  color: #3ec9de;
+  opacity: 1;
+}
+
+/* ---------------------------------------------------------------------------
+   5. Cards — grid + spotlight, grey-purple chrome with a cyan/purple glow
+   ------------------------------------------------------------------------ */
+.md-typeset .grid.cards > ul > li,
+.spotlight-card {
+  background-color: #141019;
+  border: 0.05rem solid #332b45;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.md-typeset .grid.cards > ul > li:hover,
+.spotlight-card:hover,
+.spotlight-card:focus-within {
+  border-color: rgba(62, 201, 222, 0.55);
+  box-shadow: 0 0 0.6rem rgba(62, 201, 222, 0.18),
+    0 0.25rem 1rem rgba(20, 10, 35, 0.55);
+  transform: translateY(-1px);
+}
+
+/* Spotlight card titles pick up the cyan link color already; give the
+   figcaption a touch more contrast against the dark surface. */
+.spotlight-card figcaption {
+  color: #a49fb4;
+}
+
+/* ---------------------------------------------------------------------------
+   6. Misc BBS touches
+   ------------------------------------------------------------------------ */
+/* Selection: cyan block, dark text — like a highlighted terminal line */
+::selection {
+  background: rgba(62, 201, 222, 0.85);
+  color: #0d0a13;
+}
+
+/* Horizontal rules as faint purple scanline dividers */
+.md-typeset hr {
+  border-bottom: 1px solid rgba(157, 127, 214, 0.25);
+}
+
+/* Thin purple scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0a13;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #332b45;
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a3f61;
+}
+
+/* Blockquote: a terminal prompt feel */
+.md-typeset blockquote {
+  border-left: 0.2rem solid rgba(157, 127, 214, 0.5);
+  color: #b3aec2;
+}
