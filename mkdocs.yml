@@ -11,6 +11,7 @@ repo_name: episod/realitytechnicians.com
 nav:
   - 'About me': 'index.md'
   - 'Tenstorrent work': 'projects.md'
+  - 'Field guide': 'archive/twitter-field-guide/index.html'
 
 markdown_extensions:
   - md_in_html
