@@ -1,0 +1,79 @@
+/* Spotlight: featured projects with full-bleed media. The chrome mirrors
+   Material's grid cards (same border, radius, hover shadow) so the section
+   reads as part of the same page. */
+
+.spotlight {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.4rem;
+  margin: 1em 0;
+}
+
+@media (max-width: 44rem) {
+  .spotlight {
+    grid-template-columns: 1fr;
+  }
+}
+
+.spotlight-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 0.05rem solid var(--md-default-fg-color--lightest);
+  border-radius: 0.1rem;
+  transition: border 0.25s, box-shadow 0.25s;
+}
+
+.spotlight-card:hover,
+.spotlight-card:focus-within {
+  border-color: #0000;
+  box-shadow: var(--md-shadow-z2);
+}
+
+.spotlight-card figure {
+  margin: 0;
+}
+
+.spotlight-card video,
+.spotlight-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The square AnimateDiff loop is centred at a width that keeps its row level
+   with the 3:2 screenshot beside it. */
+.spotlight-card--square video {
+  width: 68%;
+  margin: 0 auto;
+}
+
+.spotlight-card figcaption {
+  padding: 0.4rem 0.8rem 0;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.68rem;
+  line-height: 1.6;
+}
+
+.spotlight-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 0.8rem;
+}
+
+.spotlight-body h3 {
+  margin: 0 0 0.5em;
+}
+
+.spotlight-body p {
+  margin-bottom: 0.6em;
+}
+
+/* Links pin to the card bottom so rows of uneven cards stay aligned. */
+.spotlight-links {
+  margin-top: auto;
+  padding-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+}

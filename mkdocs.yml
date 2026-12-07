@@ -1,22 +1,40 @@
 site_name: "@episod - Taylor Singletary, reality technician"
 site_url: https://realitytechnicians.com/
 site_author: Taylor Singletary
+site_description: >-
+  Taylor Singletary — developer relations, AI hardware, and the reality of
+  building for developers.
+
+repo_url: https://github.com/episod/realitytechnicians.com
+repo_name: episod/realitytechnicians.com
 
 nav:
   - 'About me': 'index.md'
+  - 'Tenstorrent work': 'projects.md'
 
+markdown_extensions:
+  - md_in_html
+
+extra_css:
+  - assets/css/spotlight.css
+
+extra_javascript:
+  - assets/js/reduced-motion.js
 
 # Configuration
 theme:
   name: material
-  include_sidebar: false
+  features:
+    - navigation.tabs
+    - navigation.top
+    - navigation.footer
 
   palette:
     - scheme: default
       primary: cyan
       accent: deep purple
       toggle:
-        icon: material/weather-night 
+        icon: material/weather-night
         name: Switch to dark mode
 
     # Palette toggle for dark mode
@@ -26,3 +44,18 @@ theme:
       toggle:
         icon: material/weather-sunny
         name: Switch to light mode
+
+  icon:
+    repo: fontawesome/brands/github
+
+extra:
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/episod
+      name: GitHub
+    - icon: fontawesome/brands/linkedin
+      link: https://linkedin.com/in/taylorsingletary
+      name: LinkedIn
+    - icon: fontawesome/brands/soundcloud
+      link: https://soundcloud.com/reality-technician
+      name: SoundCloud

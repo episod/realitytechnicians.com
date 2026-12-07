@@ -1,0 +1,11 @@
+# Build output
+site/
+
+# Local virtualenv
+.venv/
+
+# OS cruft
+.DS_Store
+
+# Python cruft
+__pycache__/
