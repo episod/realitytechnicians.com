@@ -24,6 +24,7 @@ extra_javascript:
 # Configuration
 theme:
   name: material
+  custom_dir: overrides
   features:
     - navigation.tabs
     - navigation.top
